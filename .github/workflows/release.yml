@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          body: |
+            ## Usage
+
+            ```hcl
+            module "ec2" {
+              source  = "gebalamariusz/ec2/aws"
+              version = "${{ github.ref_name }}"
+
+              name     = "my-app"
+              key_name = "my-key"
+
+              create_key_pair   = true
+              generate_key_pair = true
+
+              instances = {
+                web = {
+                  instance_type      = "t3.micro"
+                  subnet_id          = "subnet-xxx"
+                  security_group_ids = ["sg-xxx"]
+                }
+              }
+            }
+            ```
+
+            ## Documentation
+
+            See [README.md](https://github.com/gebalamariusz/terraform-aws-ec2/blob/${{ github.ref_name }}/README.md) for full documentation.
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
