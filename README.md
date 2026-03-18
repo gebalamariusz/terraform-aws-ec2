@@ -191,6 +191,17 @@ module "ec2" {
 | ami_name | AMI name used |
 | instances | Map of all instance attributes |
 
+## Security Scanning
+
+Scan resources deployed by this module for security misconfigurations:
+
+```bash
+pip install cloud-audit
+cloud-audit scan
+```
+
+[cloud-audit](https://github.com/gebalamariusz/cloud-audit) checks your AWS account and generates copy-paste remediation for every finding.
+
 ## Security Considerations
 
 - IMDSv2 is enforced by default
